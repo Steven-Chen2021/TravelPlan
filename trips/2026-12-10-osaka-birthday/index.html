@@ -177,6 +177,9 @@ main { padding:14px 10px 36px; }
 .check { display:grid; grid-template-columns:auto 1fr; gap:9px; padding:10px 0; border-top:1px dashed #d3d5e2; font-size:13px; line-height:1.62; }
 .check:first-of-type { border-top:0; }
 .box { width:17px; height:17px; margin-top:2px; border:2px solid var(--night); border-radius:4px; }
+.day { scroll-margin-top:70px; }
+.map-embed { display:block; width:100%; height:340px; margin-top:10px; border:1px solid var(--line); border-radius:7px; background:#e8eaf2; }
+@media (min-width:680px) { .map-embed { height:420px; } }
 .legend { display:flex; flex-wrap:wrap; gap:12px; margin:0 3px 12px; color:var(--muted); font-size:11px; font-weight:800; }
 .legend i { display:inline-block; width:10px; height:10px; margin-right:5px; border-radius:50%; vertical-align:-1px; }
 .pick { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:6px 0 9px; }
@@ -295,7 +298,7 @@ footer { padding:0 14px 28px; color:#70748a; font:10px/1.5 Georgia,serif; text-a
   <div class="split-intro">☂️ <b>天氣（12/6 預報）</b>：12/10 陰有時雨 60% · 12/11 陰 20% · 12/12 陰時晴 10% · 12/13 陰有時雨 40%。約 8 – 16°C。12/10 大多在室內；12/12 天氣最好，已選大阪城；12/13 下雨就跳過早上的紅葉。出發前再看一次預報。</div>
   <div class="split-intro maple">每天三個方案，每個都有紅葉。當天早上按 🎲 抽一個，或點方案自己選。早上先去健身房，再吃含在房價裡的早餐。餐廳自己挑，這裡只標時間和地區。</div>
   <div class="timeline">
-    <article class="day bday">
+    <article class="day bday" data-date="2026-12-08">
       <button class="day-head" type="button" aria-expanded="false"><span class="num">★</span><span><strong>12/8 星期二 · 驚喜 · 台北美福住一晚</strong><small>大直 · 飯店晚餐或美麗華 · 早點休息</small></span><span class="arrow">▼</span></button>
       <div class="day-body">
         <div class="item"><div class="time">15:00 後 <span class="tag bday">驚喜</span></div><div class="item-name">入住台北美福大飯店</div><div class="detail">台北市中山區樂群二路 55 號，大直、美麗華旁。入住時間與房型以訂房確認為準。帶一個過夜小包就好，大行李留在家，12/9 晚上回家再收。</div></div>
@@ -303,7 +306,7 @@ footer { padding:0 14px 28px; color:#70748a; font:10px/1.5 Georgia,serif; text-a
       </div>
     </article>
 
-    <article class="day">
+    <article class="day" data-date="2026-12-09">
       <button class="day-head" type="button" aria-expanded="false"><span class="num">★</span><span><strong>12/9 星期三 · 一日輕鬆遊</strong><small>二選一：高鐵台中避雨／她想去的地方 · 晚上回家收行李</small></span><span class="arrow">▼</span></button>
       <div class="day-body">
         <div class="item"><div class="time">08:00</div><div class="item-name">飯店早餐、退房</div><div class="detail">訂房含早餐，在美福吃完再出發。選 A 的話 09:30 前退房。選 B 可以多睡一點，視去哪裡決定。</div></div>
@@ -329,7 +332,7 @@ footer { padding:0 14px 28px; color:#70748a; font:10px/1.5 Georgia,serif; text-a
       </div>
     </article>
 
-    <article class="day bday">
+    <article class="day bday" data-date="2026-12-10">
       <button class="day-head open" type="button" aria-expanded="true"><span class="num">1</span><span><strong>12/10 星期四 · 生日 · 抵達大阪</strong><small>05:10 送機 · CI156 08:05 · 15:00 心齋橋剪髮 · 19:30 SKY GARDEN 300</small></span><span class="arrow">▼</span></button>
       <div class="day-body open">
         <div class="item"><div class="time">05:10 <span class="tag fixed">已訂</span></div><div class="item-name">送機車出發去桃園機場</div><div class="detail">預約編號 X036-W15L04039。06:05 前到 T2 報到，走商務艙優先櫃檯與快速通關，之後在華航貴賓室吃早餐。這天太早，不排健身房。</div></div>
@@ -345,7 +348,7 @@ footer { padding:0 14px 28px; color:#70748a; font:10px/1.5 Georgia,serif; text-a
       </div>
     </article>
 
-    <article class="day maple">
+    <article class="day maple" data-date="2026-12-11">
       <button class="day-head" type="button" aria-expanded="false"><span class="num">2</span><span><strong>12/11 星期五 · 三選一紅葉 · 中之島燈飾</strong><small>長居植物園／萬博日本庭園／堺大仙公園 · 15:00 下島文具 · 17:00 萬兩 · 晚上光之文藝復興</small></span><span class="arrow">▼</span></button>
       <div class="day-body">
         <div class="item"><div class="time">07:30 – 08:15</div><div class="item-name">💪 健身房</div><div class="detail">24 小時開放，用房卡進入。前一晚過生日，這天晚一點開始。</div></div>
@@ -380,13 +383,17 @@ footer { padding:0 14px 28px; color:#70748a; font:10px/1.5 Georgia,serif; text-a
       </div>
     </article>
 
-    <article class="day maple">
+    <article class="day maple" data-date="2026-12-12">
       <button class="day-head" type="button" aria-expanded="false"><span class="num">3</span><span><strong>12/12 星期六 · 大阪城紅葉 · 最後一晚</strong><small>大阪城西之丸庭園 → 北濱河岸 → 中之島 · 14:00 AROMIC 上本町</small></span><span class="arrow">▼</span></button>
       <div class="day-body">
         <div class="item"><div class="time">07:00 – 07:45</div><div class="item-name">💪 健身房</div><div class="detail">24 小時開放，用房卡進入。</div></div>
         <div class="item"><div class="time">08:00</div><div class="item-name">早餐<span class="floor">19F</span></div><div class="detail">訂房含早餐，在 19F 自助餐廳 COOKA 吃。週六人多，早點出門。</div></div>
 
         <div class="split-intro maple">✅ 已選定 A：大阪城西之丸庭園 ＋ 北濱河岸。這幾天天氣最好的一天（預報陰時晴，降雨 10%）。路線是天王寺 → 大阪城 → 天滿橋 → 北濱 → 中之島 → 上本町 → 天王寺，下午 15:15 左右回到飯店。週六大阪城人多，照時間早點出門。</div>
+        <div class="note"><b>🗺 12/12 路線圖</b>：地圖畫的是中間的步行段，從 JR 大阪城公園站走到中央公會堂，Google 估計約 4.8 公里、1 小時多（不含逛園和午餐）。去程搭 JR、下午搭谷町線的部分沒有畫進去。點下面的按鈕，用 Google Maps App 開全天的路線（預設是開車，開了之後切成大眾運輸或步行），或直接開步行導航。
+          <iframe class="map-embed" src="https://maps.google.com/maps?saddr=JR%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%85%AC%E5%9C%92%E9%A7%85&amp;daddr=%E5%A4%A7%E9%98%AA%E5%9F%8E%20%E9%9D%92%E5%B1%8B%E9%96%80%20to%3A%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%A4%A9%E5%AE%88%E9%96%A3%20to%3A%E5%A4%A7%E9%98%AA%E5%9F%8E%E8%A5%BF%E3%81%AE%E4%B8%B8%E5%BA%AD%E5%9C%92%20to%3A%E5%A4%A7%E9%98%AA%E5%9F%8E%20%E5%A4%A7%E6%89%8B%E9%96%80%20to%3A%E5%85%AB%E8%BB%92%E5%AE%B6%E6%B5%9C%20to%3A%E5%8C%97%E6%B5%9C%E3%83%AC%E3%83%88%E3%83%AD%20to%3A%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E4%BC%9A%E5%A0%82&amp;dirflg=w&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="12/12 大阪城 → 北濱 → 中之島 步行路線圖"></iframe>
+          <div class="links"><a class="btn" href="https://www.google.com/maps/dir/%E5%A4%A7%E9%98%AA%E3%83%9E%E3%83%AA%E3%82%AA%E3%83%83%E3%83%88%E9%83%BD%E3%83%9B%E3%83%86%E3%83%AB/JR%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%85%AC%E5%9C%92%E9%A7%85/%E5%A4%A7%E9%98%AA%E5%9F%8E%E8%A5%BF%E3%81%AE%E4%B8%B8%E5%BA%AD%E5%9C%92/%E5%85%AB%E8%BB%92%E5%AE%B6%E6%B5%9C/%E5%8C%97%E6%B5%9C%E3%83%AC%E3%83%88%E3%83%AD/%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E4%BC%9A%E5%A0%82/%E8%B0%B7%E7%94%BA%E4%B9%9D%E4%B8%81%E7%9B%AE%E9%A7%85/%E4%B8%8A%E6%9C%AC%E7%94%BAYUFURA/%E5%A4%A7%E9%98%AA%E3%83%9E%E3%83%AA%E3%82%AA%E3%83%83%E3%83%88%E9%83%BD%E3%83%9B%E3%83%86%E3%83%AB/" target="_blank" rel="noopener">🗺 全天路線（飯店 → 大阪城 → 北濱 → AROMIC → 飯店）</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=JR%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%85%AC%E5%9C%92%E9%A7%85&amp;destination=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E4%BC%9A%E5%A0%82&amp;waypoints=%E5%A4%A7%E9%98%AA%E5%9F%8E%20%E9%9D%92%E5%B1%8B%E9%96%80%7C%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%A4%A9%E5%AE%88%E9%96%A3%7C%E5%A4%A7%E9%98%AA%E5%9F%8E%E8%A5%BF%E3%81%AE%E4%B8%B8%E5%BA%AD%E5%9C%92%7C%E5%A4%A7%E9%98%AA%E5%9F%8E%20%E5%A4%A7%E6%89%8B%E9%96%80%7C%E5%85%AB%E8%BB%92%E5%AE%B6%E6%B5%9C%7C%E5%8C%97%E6%B5%9C%E3%83%AC%E3%83%88%E3%83%AD&amp;travelmode=walking" target="_blank" rel="noopener">🚶 步行段導航（大阪城公園站 → 中央公會堂）</a></div>
+        </div>
         <div class="item"><div class="time">08:45</div><div class="item-name">出門 · JR 天王寺站 → 大阪城公園站</div><div class="detail">飯店樓下 JR 天王寺站，搭大阪環狀線（往京橋方向，經鶴橋、森ノ宮），約 15 分，ICOCA 直接刷。</div><div class="links"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=JR+天王寺駅" target="_blank" rel="noopener">📍 JR 天王寺站</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=JR+大阪城公園駅" target="_blank" rel="noopener">📍 JR 大阪城公園站</a></div></div>
         <div class="item leaf"><div class="time">09:05 – 09:30</div><div class="item-name">大阪城公園 → 青屋門 → 天守閣廣場</div><div class="detail">出站往西走，經大阪城音樂堂，從青屋門進城內，再過極樂橋到天守閣廣場，約 20 分。早上人少，先在天守閣前拍照。想進天守閣（9:00 開，約 ¥1,200，參觀約 1 小時），這時進去最不用排隊；不進去就直接往西之丸庭園走。</div><div class="links"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=大阪城+青屋門" target="_blank" rel="noopener">📍 青屋門</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=大阪城天守閣" target="_blank" rel="noopener">📍 大阪城天守閣</a></div></div>
         <div class="item leaf"><div class="time">09:40 – 11:00 <span class="tag leaf">紅葉</span></div><div class="item-name">🍁 大阪城西之丸庭園 <span class="ja">西の丸庭園</span></div><div class="detail">從天守閣廣場往西南走約 8 分。大片草坪四周是楓樹和銀杏，以天守閣當背景，是今天最主要的拍照點。11 – 2 月 9:00 – 16:30（16:00 停止入園），入園約 ¥200，週一休。</div><div class="links"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=大阪城西の丸庭園" target="_blank" rel="noopener">📍 西之丸庭園</a></div></div>
@@ -403,7 +410,7 @@ footer { padding:0 14px 28px; color:#70748a; font:10px/1.5 Georgia,serif; text-a
       </div>
     </article>
 
-    <article class="day">
+    <article class="day" data-date="2026-12-13">
       <button class="day-head" type="button" aria-expanded="false"><span class="num">4</span><span><strong>12/13 星期日 · 回台北</strong><small>早上三選一紅葉 · 11:15 退房 · CI153 14:30</small></span><span class="arrow">▼</span></button>
       <div class="day-body">
         <div class="item"><div class="time">06:45 – 07:30</div><div class="item-name">💪 健身房</div><div class="detail">24 小時開放，用房卡進入。</div></div>
@@ -576,6 +583,31 @@ document.querySelectorAll('.day-head').forEach(head => head.addEventListener('cl
   head.setAttribute('aria-expanded', String(open));
   head.nextElementSibling.classList.toggle('open', open);
 }));
+
+// 旅行期間打開頁面時，自動切到「每日行程」並只展開今天那一天
+(function openToday() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const todayDay = document.querySelector(`.day[data-date="${today}"]`);
+  if (!todayDay) return;
+  document.querySelectorAll('.day').forEach(day => {
+    const on = day === todayDay;
+    const head = day.querySelector('.day-head');
+    head.classList.toggle('open', on);
+    head.setAttribute('aria-expanded', String(on));
+    day.querySelector('.day-body').classList.toggle('open', on);
+  });
+  const dailyTab = document.querySelector('.tab[data-target="daily"]');
+  document.querySelectorAll('.tab').forEach(tab => {
+    const on = tab === dailyTab;
+    tab.classList.toggle('active', on);
+    tab.setAttribute('aria-selected', String(on));
+  });
+  document.querySelectorAll('.section').forEach(section => section.classList.toggle('active', section.id === 'daily'));
+  dailyTab.scrollIntoView({ block:'nearest', inline:'center' });
+  todayDay.scrollIntoView({ block:'start' });
+})();
 
 function toggleRead(block) {
   const on = !block.classList.contains('focus');
